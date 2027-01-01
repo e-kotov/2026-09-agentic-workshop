@@ -206,7 +206,8 @@ RUN mkdir -p /home/$USERNAME/.config/fish && \
         '[ui.sidebar.agents]' \
         'rows = [["state_icon", "agent"], ["$cache"], ["workspace", "tab"]]' \
         > /home/$USERNAME/.config/herdr/config.toml && \
-    git clone --depth 1 https://github.com/e-kotov/opencode-cache-hit.git /tmp/opencode-cache-hit && \
+    # Last version for OpenCode 1, which opencode-ai installs; 0.2.x needs OpenCode 2
+    git clone --depth 1 --revision=f0b8ad1d213a7e41f367968b86e5469558a48663 https://github.com/e-kotov/opencode-cache-hit.git /tmp/opencode-cache-hit && \
     /tmp/opencode-cache-hit/install.sh --placement auto && \
     # Install the pinned experimental OpenCode context dashboard
     git clone --depth 1 --branch v0.1.0-alpha.1 https://github.com/e-kotov/opencode-context-dashboard.git /tmp/opencode-context-dashboard && \
