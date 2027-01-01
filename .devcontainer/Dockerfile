@@ -4,7 +4,7 @@ FROM rocker/r-ver:latest
 ENV DEBIAN_FRONTEND=noninteractive
 ENV NCPUS=-1
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
-ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/noble/latest"
+ENV RENV_CONFIG_REPOS_OVERRIDE="https://p3m.dev/cran/__linux__/resolute/latest"
 
 
 # 1. Create a non-root user (vscode) early and install essential tools including sudo
@@ -32,8 +32,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ncdu \
     nmon \
     openssh-client \
-    p7zip-full \
-    p7zip-rar \
+    7zip \
+    7zip-rar \
     screen \
     sudo \
     time \
@@ -70,7 +70,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglu1-mesa-dev \
     libgsl-dev \
     libharfbuzz-dev \
-    libhdf4-alt-dev \
+    libhdf4-dev \
     libhdf5-dev \
     libicu-dev \
     libjpeg-dev \
@@ -206,7 +206,8 @@ RUN mkdir -p /home/$USERNAME/.config/fish && \
         '[ui.sidebar.agents]' \
         'rows = [["state_icon", "agent"], ["$cache"], ["workspace", "tab"]]' \
         > /home/$USERNAME/.config/herdr/config.toml && \
-    git clone --depth 1 https://github.com/e-kotov/opencode-cache-hit.git /tmp/opencode-cache-hit && \
+    # Last version for OpenCode 1, which opencode-ai installs; 0.2.x needs OpenCode 2
+    git clone --depth 1 --revision=f0b8ad1d213a7e41f367968b86e5469558a48663 https://github.com/e-kotov/opencode-cache-hit.git /tmp/opencode-cache-hit && \
     /tmp/opencode-cache-hit/install.sh --placement auto && \
     # Install the pinned experimental OpenCode context dashboard
     git clone --depth 1 --branch v0.1.0-alpha.1 https://github.com/e-kotov/opencode-context-dashboard.git /tmp/opencode-context-dashboard && \
